@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar | ProjectTavern</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="topbar" aria-label="Principal">
+    <a class="brand" href="index.html">ProjectTavern</a>
+    <a href="index.html">Endgames</a>
+    <a href="clears.html">Clears</a>
+    <a href="characters.html">Personagens</a>
+    <a href="submit.html">Enviar clear</a>
+  </nav>
+
+  <main class="form-page">
+    <h1>Entrar</h1>
+
+    <form id="login-form" class="auth-form">
+      <div class="field">
+        <label for="username">Usuário ou e-mail</label>
+        <input type="text" id="username" name="username" autocomplete="username" required>
+      </div>
+
+      <div class="field">
+        <label for="password">Senha</label>
+        <input type="password" id="password" name="password" autocomplete="current-password" required>
+      </div>
+
+      <p id="form-error" class="form-error" role="alert" hidden></p>
+
+      <button type="submit" class="button" id="submit">Entrar</button>
+    </form>
+
+    <p class="form-alt">Ainda não tem conta? <a href="register.html">Criar conta</a></p>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

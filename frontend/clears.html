@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clears | ProjectTavern</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="topbar" aria-label="Principal">
+    <a class="brand" href="index.html">ProjectTavern</a>
+    <a href="index.html">Endgames</a>
+    <a href="clears.html" aria-current="page">Clears</a>
+    <a href="characters.html">Personagens</a>
+    <a href="submit.html">Enviar clear</a>
+  </nav>
+
+  <header class="site-header">
+    <h1>Clears</h1>
+    <p>Veja como a comunidade montou suas equipes, com cones de luz e relíquias.</p>
+  </header>
+
+  <main class="with-aside">
+    <form class="aside filters clear-filters" id="filters" role="search" autocomplete="off">
+      <div class="field">
+        <label for="endgame">Endgame</label>
+        <select id="endgame"></select>
+      </div>
+      <div class="field">
+        <label for="username">Jogador</label>
+        <input type="search" id="username" placeholder="Nome de usuário">
+      </div>
+      <div class="field">
+        <span id="kind-label" class="label">Tipo</span>
+        <div class="chips" id="kind-chips" role="group" aria-labelledby="kind-label">
+          <button type="button" class="chip" data-starward="false" aria-pressed="false">Comuns</button>
+          <button type="button" class="chip" data-starward="true" aria-pressed="false">Starward Mode</button>
+        </div>
+      </div>
+      <div class="field">
+        <span id="sort-label" class="label">Ordem</span>
+        <div class="chips" id="sort-chips" role="group" aria-labelledby="sort-label" aria-describedby="sort-hint">
+          <button type="button" class="chip" data-sort="" aria-pressed="true">Mais recentes</button>
+          <button type="button" class="chip" data-sort="best" aria-pressed="false">Ranking</button>
+        </div>
+        <span id="sort-hint" class="field-hint"></span>
+      </div>
+    </form>
+
+    <div class="result-bar">
+      <p id="status" class="status" role="status">Carregando clears…</p>
+      <button type="button" id="clear" class="link-button" hidden>Limpar filtros</button>
+    </div>
+
+    <ol id="clears" class="clear-list"></ol>
+    <div class="actions"><button type="button" id="more" class="button secondary" hidden>Carregar mais</button></div>
+  </main>
+
+  <footer>
+    Projeto de fãs, sem fins lucrativos. Honkai: Star Rail pertence à HoYoverse. Dados de <a href="https://github.com/Mar-7th/StarRailRes">StarRailRes</a>.
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/clears.js"></script>
+</body>
+</html>

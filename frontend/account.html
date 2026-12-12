@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minha conta | ProjectTavern</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="topbar" aria-label="Principal">
+    <a class="brand" href="index.html">ProjectTavern</a>
+    <a href="index.html">Endgames</a>
+    <a href="clears.html">Clears</a>
+    <a href="characters.html">Personagens</a>
+    <a href="submit.html">Enviar clear</a>
+  </nav>
+
+  <header class="site-header">
+    <h1>Minha conta</h1>
+    <p>Troque a sua senha ou apague a conta e tudo o que você enviou.</p>
+  </header>
+
+  <main>
+    <div id="gate" class="gate" hidden>
+      <p>Entre para ver a sua conta.</p>
+      <div class="actions"><a class="button" href="login.html?next=account.html">Entrar</a></div>
+    </div>
+
+    <p id="load-status" class="status" role="status">Carregando…</p>
+
+    <div id="account" class="with-aside" hidden>
+      <aside class="aside account-card" aria-label="Dados da conta">
+        <dl class="account-facts">
+          <div><dt>Usuário</dt><dd id="acc-username"></dd></div>
+          <div><dt>E-mail</dt><dd id="acc-email"></dd></div>
+          <div><dt>Conta criada em</dt><dd id="acc-created"></dd></div>
+        </dl>
+        <a id="acc-clears" class="button secondary" href="clears.html">Ver meus clears</a>
+      </aside>
+
+      <div class="account-forms">
+        <section class="block panel" aria-labelledby="h-password">
+          <h2 id="h-password">Trocar senha</h2>
+          <p class="field-hint">Ao trocar, você continua conectado aqui e sai da conta em todos os outros aparelhos.</p>
+          <form id="password-form" class="auth-form" novalidate>
+            <div class="field">
+              <label for="current-password">Senha atual</label>
+              <input type="password" id="current-password" autocomplete="current-password" required>
+            </div>
+            <div class="field">
+              <label for="new-password">Nova senha</label>
+              <input type="password" id="new-password" autocomplete="new-password" minlength="8" maxlength="128" required aria-describedby="new-password-hint">
+              <span id="new-password-hint" class="field-hint">Mínimo de 8 caracteres.</span>
+            </div>
+            <div class="field">
+              <label for="new-password-2">Repita a nova senha</label>
+              <input type="password" id="new-password-2" autocomplete="new-password" required>
+            </div>
+            <p id="password-error" class="form-error" role="alert" hidden></p>
+            <p id="password-ok" class="status" role="status"></p>
+            <button type="submit" class="button">Trocar senha</button>
+          </form>
+        </section>
+
+        <section class="block panel danger-zone" aria-labelledby="h-delete">
+          <h2 id="h-delete">Apagar conta</h2>
+          <p>A conta e todos os seus clears são apagados para sempre. Não dá para desfazer.</p>
+          <form id="delete-form" class="auth-form" novalidate>
+            <div class="field">
+              <label for="delete-password">Sua senha, para confirmar</label>
+              <input type="password" id="delete-password" autocomplete="current-password" required>
+            </div>
+            <label class="check">
+              <input type="checkbox" id="delete-confirm" required>
+              <span>Entendo que a conta e os clears serão apagados para sempre.</span>
+            </label>
+            <p id="delete-error" class="form-error" role="alert" hidden></p>
+            <button type="submit" class="button danger">Apagar minha conta</button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Projeto de fãs, sem fins lucrativos. Honkai: Star Rail pertence à HoYoverse. Dados de <a href="https://github.com/Mar-7th/StarRailRes">StarRailRes</a>.
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/account.js"></script>
+</body>
+</html>

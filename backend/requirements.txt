@@ -1,0 +1,13 @@
+# Versões fixas: o servidor instala exatamente o que foi testado no seu computador.
+# Para atualizar: pip install -U <pacote>, teste, e troque a versão aqui.
+fastapi==0.167.0
+uvicorn[standard]==0.56.0
+sqlalchemy==2.1.10
+psycopg[binary]==3.3.10
+python-dotenv==1.2.4
+pwdlib[argon2]==0.4.2
+PyJWT==2.15.1
+python-multipart==0.0.34
+email-validator==2.4.0
+# só os scripts de importação usam (redimensionar imagens); o site em si não precisa
+Pillow==13.0.0

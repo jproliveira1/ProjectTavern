@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enviar clear | ProjectTavern</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="topbar" aria-label="Principal">
+    <a class="brand" href="index.html">ProjectTavern</a>
+    <a href="index.html">Endgames</a>
+    <a href="clears.html">Clears</a>
+    <a href="characters.html">Personagens</a>
+    <a href="submit.html" aria-current="page">Enviar clear</a>
+  </nav>
+
+  <header class="site-header">
+    <h1>Enviar clear</h1>
+    <p>Monte as equipes do seu clear, com cones de luz e relíquias, e compartilhe com a comunidade.</p>
+  </header>
+
+  <main>
+    <div id="gate" class="gate" hidden>
+      <p id="gate-message"></p>
+      <div class="actions">
+        <a class="button" href="login.html?next=submit.html">Entrar</a>
+        <a href="register.html?next=submit.html">Criar conta</a>
+      </div>
+    </div>
+
+    <p id="load-status" class="status" role="status">Carregando dados do jogo…</p>
+
+    <form id="clear-form" class="submit-form with-aside" novalidate hidden>
+      <section class="block aside" aria-labelledby="h-challenge">
+        <h2 id="h-challenge">O desafio</h2>
+        <div class="meta-grid">
+          <div class="field">
+            <label for="endgame">Endgame</label>
+            <select id="endgame"></select>
+          </div>
+          <div class="field">
+            <label for="stars">Estrelas</label>
+            <select id="stars">
+              <option value="">Não informar</option>
+              <option value="3">★★★ 3 estrelas</option>
+              <option value="2">★★ 2 estrelas</option>
+              <option value="1">★ 1 estrela</option>
+              <option value="0">Nenhuma estrela</option>
+            </select>
+          </div>
+          <div class="field field-wide">
+            <label for="video">Link do vídeo</label>
+            <input type="url" id="video" autocomplete="off" placeholder="https://" aria-describedby="video-hint">
+            <span id="video-hint" class="field-hint">Opcional. Link do YouTube, Bilibili ou Twitch.</span>
+          </div>
+        </div>
+
+        <div class="check">
+          <input type="checkbox" id="starward" disabled aria-describedby="starward-hint">
+          <div>
+            <label for="starward">Starward Mode</label>
+            <span id="starward-hint" class="field-hint"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" aria-labelledby="h-teams">
+        <h2 id="h-teams">Equipes</h2>
+        <p class="field-hint" id="score-hint"></p>
+        <p class="score-total" id="score-total" aria-live="polite"></p>
+        <div id="teams"></div>
+      </section>
+
+      <div id="form-errors" class="form-errors" role="alert" tabindex="-1" hidden></div>
+
+      <div class="actions">
+        <button type="submit" class="button" id="submit">Enviar clear</button>
+      </div>
+    </form>
+
+    <section id="success" class="success" tabindex="-1" hidden></section>
+  </main>
+
+  <dialog id="picker" aria-labelledby="picker-title">
+    <div class="picker-head">
+      <h2 id="picker-title">Escolher personagem</h2>
+      <button type="button" class="link-button" id="picker-close">Fechar</button>
+    </div>
+    <div class="picker-filters">
+      <div class="field">
+        <label for="picker-q">Nome</label>
+        <input type="text" id="picker-q" inputmode="search" enterkeyhint="search" autocomplete="off" autofocus>
+      </div>
+      <div class="field">
+        <label for="picker-path">Caminho</label>
+        <select id="picker-path"></select>
+      </div>
+      <div class="chips picker-elements" id="picker-elements" role="group" aria-label="Elemento"></div>
+    </div>
+    <p id="picker-status" class="status" role="status"></p>
+    <ul id="picker-list" class="picker-list"></ul>
+  </dialog>
+
+  <footer>
+    Projeto de fãs, sem fins lucrativos. Honkai: Star Rail pertence à HoYoverse. Dados de <a href="https://github.com/Mar-7th/StarRailRes">StarRailRes</a>.
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/submit.js"></script>
+</body>
+</html>

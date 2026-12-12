@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin | ProjectTavern</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="topbar" aria-label="Principal">
+    <a class="brand" href="index.html">ProjectTavern</a>
+    <a href="index.html">Endgames</a>
+    <a href="clears.html">Clears</a>
+    <a href="characters.html">Personagens</a>
+    <a href="submit.html">Enviar clear</a>
+  </nav>
+
+  <header class="site-header">
+    <h1>Admin</h1>
+    <p>Cadastre as rotações de endgames e modere as contas. Cada modo volta a cada 6 semanas.</p>
+  </header>
+
+  <main>
+    <div id="gate" class="gate" hidden>
+      <p id="gate-message"></p>
+      <div class="actions"><a class="button" href="login.html?next=admin.html">Entrar</a></div>
+    </div>
+
+    <p id="load-status" class="status" role="status">Carregando…</p>
+
+    <div id="admin" hidden>
+      <section class="block" aria-labelledby="h-rotations">
+        <h2 id="h-rotations">Gerar rotações</h2>
+        <p class="field-hint">Cria uma rotação a cada intervalo, da primeira data até a data final. Rotações que já existem são puladas. Os nomes ficam como "2027 · Rotação 1" e podem ser editados depois.</p>
+        <form id="rotations-form" class="admin-form" novalidate>
+          <div class="field">
+            <label for="rot-mode">Modo</label>
+            <select id="rot-mode" required></select>
+          </div>
+          <div class="field">
+            <label for="rot-first">Primeira rotação começa em</label>
+            <input type="date" id="rot-first" required>
+          </div>
+          <div class="field">
+            <label for="rot-until">Última pode começar até</label>
+            <input type="date" id="rot-until" required>
+          </div>
+          <div class="field">
+            <label for="rot-period">Intervalo (dias)</label>
+            <input type="number" id="rot-period" min="7" max="120" value="42" required>
+          </div>
+          <div class="actions field-wide">
+            <button type="submit" class="button">Gerar rotações</button>
+            <p id="rotations-result" class="status" role="status"></p>
+          </div>
+        </form>
+      </section>
+
+      <section class="block" aria-labelledby="h-new">
+        <h2 id="h-new">Novo endgame avulso</h2>
+        <form id="new-form" class="admin-form" novalidate>
+          <div class="field">
+            <label for="new-mode">Modo</label>
+            <select id="new-mode" required></select>
+          </div>
+          <div class="field">
+            <label for="new-season">Nome da temporada</label>
+            <input type="text" id="new-season" maxlength="100" required>
+          </div>
+          <div class="field">
+            <label for="new-starts">Início</label>
+            <input type="date" id="new-starts" required>
+          </div>
+          <div class="field">
+            <label for="new-ends">Fim</label>
+            <input type="date" id="new-ends" required>
+          </div>
+          <div class="actions field-wide">
+            <button type="submit" class="button">Cadastrar endgame</button>
+            <p id="new-result" class="status" role="status"></p>
+          </div>
+        </form>
+      </section>
+
+      <section class="block wide" aria-labelledby="h-list">
+        <h2 id="h-list">Endgames cadastrados</h2>
+        <div class="chips" id="list-filter" role="group" aria-label="Mostrar">
+          <button type="button" class="chip" data-filter="" aria-pressed="true">Todos</button>
+          <button type="button" class="chip" data-filter="current" aria-pressed="false">Em andamento</button>
+          <button type="button" class="chip" data-filter="upcoming" aria-pressed="false">Próximos</button>
+          <button type="button" class="chip" data-filter="past" aria-pressed="false">Encerrados</button>
+        </div>
+        <p id="list-status" class="status" role="status"></p>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr><th scope="col">Modo</th><th scope="col">Temporada</th><th scope="col">Início</th><th scope="col">Fim</th><th scope="col"><span class="visually-hidden">Ações</span></th></tr>
+            </thead>
+            <tbody id="endgame-rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="block wide" aria-labelledby="h-users">
+        <h2 id="h-users">Usuários</h2>
+        <p class="field-hint">Uma conta desativada sai na hora de todas as sessões, não consegue entrar, e os clears dela somem das listas até ser reativada. Para remover um clear só, use o botão "Remover (moderação)" na página Clears.</p>
+        <form id="users-search" class="admin-search" role="search" autocomplete="off">
+          <div class="field">
+            <label for="users-q">Buscar por nome</label>
+            <input type="search" id="users-q" maxlength="50" placeholder="Parte do nome de usuário">
+          </div>
+          <label class="check"><input type="checkbox" id="users-inactive"><span>Só contas desativadas</span></label>
+        </form>
+        <p id="users-status" class="status" role="status"></p>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr><th scope="col">Usuário</th><th scope="col">Criada em</th><th scope="col">Clears</th><th scope="col">Situação</th><th scope="col"><span class="visually-hidden">Ações</span></th></tr>
+            </thead>
+            <tbody id="user-rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    Projeto de fãs, sem fins lucrativos. Honkai: Star Rail pertence à HoYoverse. Dados de <a href="https://github.com/Mar-7th/StarRailRes">StarRailRes</a>.
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

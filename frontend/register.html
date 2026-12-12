@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Criar conta | ProjectTavern</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="topbar" aria-label="Principal">
+    <a class="brand" href="index.html">ProjectTavern</a>
+    <a href="index.html">Endgames</a>
+    <a href="clears.html">Clears</a>
+    <a href="characters.html">Personagens</a>
+    <a href="submit.html">Enviar clear</a>
+  </nav>
+
+  <main class="form-page">
+    <h1>Criar conta</h1>
+
+    <form id="register-form" class="auth-form">
+      <div class="field">
+        <label for="username">Nome de usuário</label>
+        <input type="text" id="username" name="username" autocomplete="username"
+               required minlength="3" maxlength="30" pattern="[A-Za-z0-9_]+"
+               aria-describedby="username-hint">
+        <span id="username-hint" class="field-hint">De 3 a 30 caracteres: letras, números e _.</span>
+      </div>
+
+      <div class="field">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" autocomplete="email" required>
+      </div>
+
+      <div class="field">
+        <label for="password">Senha</label>
+        <input type="password" id="password" name="password" autocomplete="new-password"
+               required minlength="8" maxlength="128" aria-describedby="password-hint">
+        <span id="password-hint" class="field-hint">Mínimo de 8 caracteres.</span>
+      </div>
+
+      <div class="field">
+        <label for="confirm">Repita a senha</label>
+        <input type="password" id="confirm" name="confirm" autocomplete="new-password" required>
+      </div>
+
+      <p id="form-error" class="form-error" role="alert" hidden></p>
+
+      <button type="submit" class="button" id="submit">Criar conta</button>
+    </form>
+
+    <p class="form-alt">Já tem conta? <a href="login.html">Entrar</a></p>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+# Configuração do Render (Blueprint). No painel do Render: New > Blueprint, escolha este
+# repositório e preencha o DATABASE_URL quando pedido. O passo a passo está no README.
+services:
+  - type: web
+    name: projecttavern
+    runtime: python
+    plan: free  # dorme após 15 minutos sem visitas; a primeira visita depois leva cerca de 1 minuto
+    buildCommand: pip install -r backend/requirements.txt
+    # --proxy-headers: o Render fica na frente do site; sem isto, todos os visitantes apareceriam
+    # com o IP do Render e dividiriam o mesmo limite de tentativas de login.
+    startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips "*"
+    healthCheckPath: /api
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.14.10  # a mesma versão do seu computador
+      - key: PRODUCTION
+        value: "true"
+      - key: SECRET_KEY
+        generateValue: true  # o Render gera uma chave aleatória; não use a do seu .env
+      - key: DATABASE_URL
+        sync: false  # endereço do banco do Neon, colado no painel (nunca no repositório)
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "60"
+      - key: CORS_ORIGINS
+        value: ""  # site e API no mesmo endereço: nenhuma outra origem precisa de acesso
