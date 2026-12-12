@@ -1,6 +1,6 @@
 # ProjectTavern
 
-Site da comunidade de Honkai: Star Rail para listar Endgames e compartilhar clears
+Site de Honkai: Star Rail para listar Endgames e manter clears registrados
 (equipes, Cones de Luz e Relíquias).
 
 ## Como rodar (Windows)
