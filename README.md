@@ -2,6 +2,7 @@
 
 Site de Honkai: Star Rail para listar Endgames e manter clears registrados
 (equipes, Cones de Luz e Relíquias).
+(Desenvolvido interiramente para fins de aprendizado)
 
 ## Como rodar (Windows)
 
